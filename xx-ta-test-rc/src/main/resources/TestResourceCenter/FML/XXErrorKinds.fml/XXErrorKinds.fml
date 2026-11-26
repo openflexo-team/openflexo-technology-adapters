@@ -1,0 +1,47 @@
+use org.openflexo.technologyadapter.xx.XXModelSlot as XX;
+
+import org.openflexo.technologyadapter.xx.model.XXText;
+import org.openflexo.technologyadapter.xx.model.XXLine;
+import java.lang.Integer;
+
+/**
+ * Failures of the XX edition action and fetch requests, raised as typed FML errors: see the scripts of XXErrorKinds/ and
+ * TestXXErrorKinds, which assert the line numbers of the behaviours below.
+ */
+@URI("http://openflexo.org/xx-test/FML/XXErrorKinds.fml")
+public model XXErrorKinds {
+
+	XXText text with XXModelSlot();
+
+	create(required Resource<XXText> resource) {
+		connect text using resource;
+	}
+
+	public XXText noText() {
+		return null;
+	}
+
+	public Integer noIndex() {
+		return null;
+	}
+
+	public addLineInNullText() {
+		XXLine l = XX::AddXXLine(lineNumber=0) in (this.noText());
+	}
+
+	public addLineWithoutIndex() {
+		XXLine l = XX::AddXXLine(lineNumber=this.noIndex()) in (text);
+	}
+
+	public addLineOutsideText() {
+		XXLine l = XX::AddXXLine(lineNumber=99) in (text);
+	}
+
+	public int selectFromNullText() {
+		int n = 0;
+		for (XXLine x : select XXLine from (this.noText())) {
+			n = n + 1;
+		}
+		return n;
+	}
+}

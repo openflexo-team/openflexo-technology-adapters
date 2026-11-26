@@ -1,10 +1,7 @@
 dependencies {
   // openflexo dep
   implementation flexoFoundation()
-  implementation flexoOntology()
-  // external dep
-  // Define here your dependancies
-  //implementation 'my.library:artefact-name:1.0.0'
+  // external dep: through a helper of the build plugin (plugin.groovy), never a hand-written 'group:name:version'
 
   // testing dep
   testImplementation testUtils()

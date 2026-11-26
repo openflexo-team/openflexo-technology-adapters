@@ -14,14 +14,14 @@
 			trackViewPortHeight="true" horizontalScrollbarPolicy="HORIZONTAL_SCROLLBAR_AS_NEEDED"
 			useScrollBar="true" title="Basic" layout="twocols" name="BasicTab">
 			<Label id="7" name="LinesLabel" index="7" align="left"
-				constraints="twocols(expandHorizontally=true;expandVertically=false;index=12;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=5;location=left)"
-				label="lines" />
+				constraints="twocols(expandHorizontally=true;expandVertically=false;index=7;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=5;location=left)"
+				label="lines" localize="true" />
 			<Table id="8" showFooter="true" manageDynamicModel="true"
 				selectionMode="MultipleIntervalSelection" opaque="false" data="data.lines"
-				index="8" localize="true"
-				constraints="twocols(expandHorizontally=true;expandVertically=true;index=11;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=0;location=right)"
+				index="7" localize="true"
+				constraints="twocols(expandHorizontally=true;expandVertically=true;index=7;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=0;location=right)"
 				visibleRowCount="4" rowHeight="18" textSelectionColor="255,255,255"
-				iteratorClassName="org.openflexo.ta.xx.model.XXLine"
+				iteratorClassName="org.openflexo.technologyadapter.xx.model.XXLine"
 				backgroundSelectionColor="26,96,206" backgroundNonSelectionColor="255,255,255"
 				name="LinesTable" textNonSelectionColor="0,0,0"
 				backgroundSecondarySelectionColor="173,215,255">
@@ -33,7 +33,13 @@
 		</Tab>
 	</TabPanel>
 	<FIBVariable id="13" name="data"
-		type="org.openflexo.ta.xx.model.XXText" />
+		type="org.openflexo.technologyadapter.xx.model.XXText" />
 	<LocalizedDictionary id="14">
+		<Localized key="lines" lang="English" value="Lines" />
+		<Localized key="lines" lang="French" value="Lignes" />
+		<Localized key="lines" lang="Dutch" value="Regels" />
+		<Localized key="value" lang="English" value="Value" />
+		<Localized key="value" lang="French" value="Valeur" />
+		<Localized key="value" lang="Dutch" value="Waarde" />
 	</LocalizedDictionary>
 </Inspector>

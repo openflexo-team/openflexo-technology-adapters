@@ -8,22 +8,37 @@
 			darkLevel="0" index="0" font="SansSerif,0,11" useScrollBar="true"
 			horizontalScrollbarPolicy="HORIZONTAL_SCROLLBAR_AS_NEEDED"
 			verticalScrollbarPolicy="VERTICAL_SCROLLBAR_AS_NEEDED" name="BasicTab">
-			<Label label="line_number" align="right" index="6"
-				constraints="twocols(expandHorizontally=true;expandVertically=false;index=6;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=5;location=left)"
+			<Label label="line_number" align="right" index="4"
+				constraints="twocols(expandHorizontally=true;expandVertically=false;index=4;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=5;location=left)"
 				localize="true" />
 			<Custom componentClassName="org.openflexo.gina.swing.utils.BindingSelector"
-				localize="true" 
-				manageDynamicModel="true" opaque="false" index="5"
+				localize="true"
+				manageDynamicModel="true" opaque="false" index="4"
 				data="data.lineNumber"
-				constraints="twocols(expandHorizontally=true;expandVertically=false;index=5;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=0;location=right)"
-				visible="">
+				constraints="twocols(expandHorizontally=true;expandVertically=false;index=4;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=0;location=right)">
+				<Assignment variable="component.bindable" value="data" />
+			</Custom>
+			<Label label="value" align="right" index="5"
+				constraints="twocols(expandHorizontally=true;expandVertically=false;index=5;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=5;location=left)"
+				localize="true" />
+			<Custom componentClassName="org.openflexo.gina.swing.utils.BindingSelector"
+				localize="true"
+				manageDynamicModel="true" opaque="false" index="5"
+				data="data.value"
+				constraints="twocols(expandHorizontally=true;expandVertically=false;index=5;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=0;location=right)">
 				<Assignment variable="component.bindable" value="data" />
 			</Custom>
 		</Tab>
 	</TabPanel>
 	<FIBVariable name="data"
-		type="org.openflexo.ta.xx.fml.editionaction.AddXXLine" />
+		type="org.openflexo.technologyadapter.xx.fml.editionaction.AddXXLine" />
 	<LocalizedDictionary>
+		<Localized key="line_number" lang="English" value="Line number" />
+		<Localized key="line_number" lang="French" value="Numéro de ligne" />
+		<Localized key="line_number" lang="Dutch" value="Regelnummer" />
+		<Localized key="value" lang="English" value="Value" />
+		<Localized key="value" lang="French" value="Valeur" />
+		<Localized key="value" lang="Dutch" value="Waarde" />
 	</LocalizedDictionary>
 	<Parameter name="title" value="AddXXLine action" />
 </Panel>

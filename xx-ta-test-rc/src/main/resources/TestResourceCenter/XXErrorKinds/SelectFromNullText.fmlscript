@@ -1,0 +1,6 @@
+// SelectXXLine from a null text is an FMLNullReferenceError, not an empty result
+virtualModel = load -r ["http://openflexo.org/xx-test/FML/XXErrorKinds.fml"];
+txt = load -r ["http://openflexo.org/xx-test/TestResourceCenter/XX/Test1.txt"];
+service ResourceCenterService add_temp_rc;
+vmi = new XXErrorKinds(txt.resource) with (name="selectFromNullText");
+mustFail = vmi.selectFromNullText();

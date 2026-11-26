@@ -38,7 +38,6 @@
 
 package org.openflexo.technologyadapter.xx.model.fml;
 
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.fail;
 
 import java.io.IOException;
@@ -47,8 +46,6 @@ import java.util.Collection;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openflexo.foundation.DefaultFlexoEditor;
-import org.openflexo.foundation.FlexoEditor;
 import org.openflexo.foundation.fml.cli.CommandInterpreter;
 import org.openflexo.foundation.fml.cli.ParseException;
 import org.openflexo.foundation.fml.cli.command.FMLCommandExecutionException;
@@ -59,12 +56,12 @@ import org.openflexo.pamela.exceptions.ModelDefinitionException;
 import org.openflexo.rm.Resource;
 import org.openflexo.rm.ResourceLocator;
 import org.openflexo.rm.Resources;
-import org.openflexo.ta.xx.XXTechnologyAdapter;
+import org.openflexo.technologyadapter.xx.XXTechnologyAdapter;
 
 /**
- * A parameterized suite of unit tests iterating on FML script files.
- * 
- * For each FML-script file, execute it. All asserts are executed and must success
+ * Runs every FML script of {@code TestResourceCenter/AutomatedTests}: each one is parsed, checked and executed, and all its asserts must
+ * hold. The test logic is in the scripts; this class only provides the service manager (and, for a service technology, the
+ * infrastructure the scripts connect to).
  * 
  * @author sylvain
  *
@@ -74,27 +71,21 @@ public class AutomatedTests extends FMLScriptParserTestCase {
 
 	@Parameterized.Parameters(name = "{1}")
 	public static Collection<Object[]> generateData() {
-		return Resources.getMatchingResource(ResourceLocator.locateResource("FML/AutomatedTests"), ".fmlscript");
+		return Resources.getMatchingResource(ResourceLocator.locateResource("TestResourceCenter/AutomatedTests"), ".fmlscript");
 	}
 
 	private final Resource fmlResource;
-	private FlexoEditor editor;
-	private FMLScript script;
-	private CommandInterpreter commandInterpreter;
+	private final CommandInterpreter commandInterpreter;
 
-	// private static FlexoResourceCenterService rcService;
-	// private static FlexoResourceCenter<?> testResourcesRC;
-
-	public AutomatedTests(Resource fmlResource, String name) throws ParseException, ModelDefinitionException, IOException {
-		System.out.println("********* Launch FML-script " + fmlResource + " name=" + name);
+	public AutomatedTests(Resource fmlResource, String name) throws IOException {
 		this.fmlResource = fmlResource;
-		initServiceManager();
+		instanciateTestServiceManager(XXTechnologyAdapter.class);
+		commandInterpreter = new CommandInterpreter(serviceManager, System.in, System.out, System.err, HOME_DIR);
 	}
 
 	@Test
 	public void checkScript() throws ModelDefinitionException, ParseException, IOException, FMLCommandExecutionException {
-		System.out.println("Parse script " + fmlResource.getRelativePath());
-		script = parseFMLScript(fmlResource, commandInterpreter);
+		FMLScript script = parseFMLScript(fmlResource, commandInterpreter);
 		checkFMLScript(fmlResource.getRelativePath(), script);
 		try {
 			script.execute();
@@ -102,78 +93,5 @@ public class AutomatedTests extends FMLScriptParserTestCase {
 			fail(e.getMessage());
 		}
 	}
-
-	/*	@Test
-		public void checkScript() throws ModelDefinitionException, ParseException, IOException {
-			System.out.println("Check script " + fmlResource.getRelativePath());
-			System.out.println("script=" + script);
-			checkFMLScript(fmlResource.getRelativePath(), script);
-		}
-	
-		@Test
-		public void executeScript() throws ModelDefinitionException, ParseException, IOException {
-			System.out.println("Execute script " + fmlResource.getRelativePath());
-		}*/
-
-	public void initServiceManager() throws ParseException, ModelDefinitionException, IOException {
-		instanciateTestServiceManager(XXTechnologyAdapter.class);
-
-		editor = new DefaultFlexoEditor(null, serviceManager);
-		assertNotNull(editor);
-
-		commandInterpreter = new CommandInterpreter(serviceManager, System.in, System.out, System.err, HOME_DIR);
-
-		/*rcService = commandInterpreter.getServiceManager().getResourceCenterService();
-		FlexoResourceCenter<?> existingResourcesRC = rcService.getFlexoResourceCenter("http://openflexo.org/test/flexo-test-resources");
-		logger.info("Copying all files from " + existingResourcesRC);
-		testResourcesRC = makeNewDirectoryResourceCenterFromExistingResourceCenter(serviceManager, existingResourcesRC);
-		logger.info("Now working with " + testResourcesRC);*/
-	}
-
-	/*@BeforeClass
-	public static void initServiceManager() {
-		instanciateTestServiceManager();
-	}*/
-
-	/*protected FlexoServiceManager serviceManager;
-	
-	protected FlexoServiceManager instanciateTestServiceManager() {
-		serviceManager = new DefaultFlexoServiceManager(null, false, true) {
-	
-			@Override
-			protected LocalizationService createLocalizationService(String relativePath) {
-				LocalizationService returned = super.createLocalizationService(relativePath);
-				returned.setAutomaticSaving(false);
-				return returned;
-			}
-	
-			@Override
-			protected FlexoEditingContext createEditingContext() {
-				// In unit tests, we do NOT want to be warned against unexpected
-				// edits
-				return FlexoEditingContext.createInstance(false);
-			}
-	
-			@Override
-			protected DefaultFlexoEditor createApplicationEditor() {
-				return new DefaultFlexoEditor(null, this);
-			}
-	
-			@Override
-			protected ProjectLoader createProjectLoaderService() {
-				return new ProjectLoader();
-			}
-	
-		};
-	
-		serviceManager.getLocalizationService().setAutomaticSaving(false);
-	
-		// Activate both FML and FML@RT technology adapters
-		TechnologyAdapterService taService = serviceManager.getTechnologyAdapterService();
-		taService.activateTechnologyAdapter(taService.getTechnologyAdapter(FMLTechnologyAdapter.class), true);
-		taService.activateTechnologyAdapter(taService.getTechnologyAdapter(FMLRTTechnologyAdapter.class), true);
-	
-		return serviceManager;
-	}*/
 
 }

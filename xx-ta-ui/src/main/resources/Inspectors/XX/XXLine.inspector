@@ -5,7 +5,7 @@
 	borderRight="0" border="empty" trackViewPortWidth="true" font="SansSerif,0,12"
 	align="left" borderBottom="0" titleFont="SansSerif,0,12" borderTop="0"
 	trackViewPortHeight="true" layout="border" name="Inspector">
-	<Parameter id="1" name="title" value="XXText" />
+	<Parameter id="1" name="title" value="XXLine" />
 	<TabPanel id="2" name="Tab" constraints="border(location=center)">
 		<Tab id="3" verticalScrollbarPolicy="VERTICAL_SCROLLBAR_AS_NEEDED"
 			borderLeft="0" sizeAdjustment="OriginalSize" border="empty"
@@ -13,10 +13,24 @@
 			align="left" borderBottom="0" titleFont="SansSerif,0,11" borderTop="0"
 			trackViewPortHeight="true" horizontalScrollbarPolicy="HORIZONTAL_SCROLLBAR_AS_NEEDED"
 			useScrollBar="true" title="Basic" layout="twocols" name="BasicTab">
+			<Label name="ValueLabel" index="7" align="right" label="value" localize="true"
+				constraints="twocols(expandHorizontally=false;expandVertically=false;index=7;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=5;location=left)" />
+			<TextField name="ValueField" index="7" data="data.value" localize="true"
+				constraints="twocols(expandHorizontally=true;expandVertically=false;index=7;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=0;location=right)" />
+			<Label name="IndexLabel" index="8" align="right" label="index" localize="true"
+				constraints="twocols(expandHorizontally=false;expandVertically=false;index=8;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=5;location=left)" />
+			<Label name="IndexValue" index="8" data="data.index.toString" localize="false"
+				constraints="twocols(expandHorizontally=true;expandVertically=false;index=8;insetsBottom=0;insetsLeft=2;insetsRight=2;insetsTop=0;location=right)" />
 		</Tab>
 	</TabPanel>
 	<FIBVariable id="13" name="data"
-		type="org.openflexo.ta.xx.model.XXText" />
+		type="org.openflexo.technologyadapter.xx.model.XXLine" />
 	<LocalizedDictionary id="14">
+		<Localized key="value" lang="English" value="Value" />
+		<Localized key="value" lang="French" value="Valeur" />
+		<Localized key="value" lang="Dutch" value="Waarde" />
+		<Localized key="index" lang="English" value="Index" />
+		<Localized key="index" lang="French" value="Index" />
+		<Localized key="index" lang="Dutch" value="Index" />
 	</LocalizedDictionary>
 </Inspector>

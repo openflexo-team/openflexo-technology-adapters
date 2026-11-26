@@ -40,23 +40,23 @@ package org.openflexo.technologyadapter.xx.model;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
-import java.io.FileNotFoundException;
 import java.util.Collection;
 import java.util.logging.Logger;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.openflexo.foundation.OpenflexoRuntimeException;
 import org.openflexo.foundation.resource.FlexoResourceCenter;
-import org.openflexo.foundation.resource.ResourceLoadingCancelledException;
-import org.openflexo.ta.xx.AbstractXXTest;
-import org.openflexo.ta.xx.XXTechnologyAdapter;
-import org.openflexo.ta.xx.model.XXText;
-import org.openflexo.ta.xx.rm.XXTextResource;
-import org.openflexo.ta.xx.rm.XXTextResourceRepository;
+import org.openflexo.technologyadapter.xx.AbstractXXTest;
+import org.openflexo.technologyadapter.xx.XXTechnologyAdapter;
+import org.openflexo.technologyadapter.xx.model.XXText;
+import org.openflexo.technologyadapter.xx.rm.XXTextResource;
+import org.openflexo.technologyadapter.xx.rm.XXTextResourceRepository;
 import org.openflexo.test.OrderedRunner;
 import org.openflexo.test.TestOrder;
 
+/**
+ * Loading of the XX texts of the test resource center: every text of every repository loads, and Test1.txt has its five lines.
+ */
 @RunWith(OrderedRunner.class)
 public class TestLoadXXDocuments extends AbstractXXTest {
 	protected static final Logger logger = Logger.getLogger(TestLoadXXDocuments.class.getPackage().getName());
@@ -69,43 +69,31 @@ public class TestLoadXXDocuments extends AbstractXXTest {
 
 	@Test
 	@TestOrder(3)
-	public void testXXLoading() {
+	public void testXXLoading() throws Exception {
 		XXTechnologyAdapter technologicalAdapter = serviceManager.getTechnologyAdapterService()
 				.getTechnologyAdapter(XXTechnologyAdapter.class);
 
 		for (FlexoResourceCenter<?> resourceCenter : serviceManager.getResourceCenterService().getResourceCenters()) {
-			XXTextResourceRepository<?> workbookRepository = technologicalAdapter.getXXResourceRepository(resourceCenter);
-			assertNotNull(workbookRepository);
-			Collection<XXTextResource> documents = workbookRepository.getAllResources();
+			XXTextResourceRepository<?> repository = technologicalAdapter.getXXResourceRepository(resourceCenter);
+			assertNotNull(repository);
+			Collection<XXTextResource> documents = repository.getAllResources();
 			for (XXTextResource docResource : documents) {
-				try {
-					docResource.loadResourceData();
-				} catch (FileNotFoundException e) {
-					e.printStackTrace();
-				} catch (ResourceLoadingCancelledException e) {
-					e.printStackTrace();
-				} catch (OpenflexoRuntimeException e) {
-					e.printStackTrace();
-				}
-				assertNotNull(docResource.getLoadedResourceData());
-				System.out.println("URI of document: " + docResource.getURI());
-				System.out.println("ResourceData: " + docResource.getLoadedResourceData());
+				docResource.loadResourceData();
+				assertNotNull(docResource.getURI(), docResource.getLoadedResourceData());
 			}
 		}
 	}
 
 	@Test
 	@TestOrder(4)
-	public void testXXContents() {
-
+	public void testXXContents() throws Exception {
 		XXText text = getXXText("Test1.txt");
-		System.out.println("Test1.txt:\n" + text);
-
 		assertEquals(5, text.getLines().size());
 		assertEquals("This", text.getLines().get(0).getValue());
 		assertEquals("is", text.getLines().get(1).getValue());
 		assertEquals("a", text.getLines().get(2).getValue());
 		assertEquals("test", text.getLines().get(3).getValue());
 		assertEquals("file", text.getLines().get(4).getValue());
+		assertEquals(4, text.getLines().get(4).getIndex());
 	}
 }

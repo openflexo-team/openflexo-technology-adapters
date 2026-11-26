@@ -1,0 +1,39 @@
+use org.openflexo.technologyadapter.xx.XXModelSlot as XX;
+
+import org.openflexo.technologyadapter.xx.model.XXText;
+import org.openflexo.technologyadapter.xx.model.XXLine;
+import java.lang.String;
+import java.util.List;
+
+/**
+ * Template VirtualModel of the XX technology adapter: a model slot on an XX text, and a concept playing one of its lines.
+ * Exercised by the scripts of AutomatedTests/: TestXXVM.fmlscript (instantiation), TestXXAddLine.fmlscript (fetch request and edition
+ * action).
+ */
+@URI("http://openflexo.org/xx-test/FML/TestXXVM.fml")
+@Version("0.1")
+public model TestXXVM {
+
+	public XXText text with XXModelSlot();
+
+	create(required Resource<XXText> resource) {
+		connect text using resource;
+	}
+
+	public List<XXLine> allLines() {
+		return select XXLine from (text);
+	}
+
+	public XXLine addLine(int index, String newValue) {
+		XXLine added = XX::AddXXLine(lineNumber=index, value=newValue) in (text);
+		return added;
+	}
+
+	public concept Line {
+		public XXLine line with XXLineRole();
+		create() {
+		}
+		delete() {
+		}
+	}
+}

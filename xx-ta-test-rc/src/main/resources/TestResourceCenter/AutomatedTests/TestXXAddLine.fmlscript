@@ -1,0 +1,26 @@
+// The fetch request SelectXXLine and the edition action AddXXLine of the template VirtualModel TestXXVM, on the XX text XX/Test1.txt
+// (the text is changed in memory only: nothing is saved)
+
+vm = load -r ["http://openflexo.org/xx-test/FML/TestXXVM.fml"];
+txt = load -r ["http://openflexo.org/xx-test/TestResourceCenter/XX/Test1.txt"];
+service ResourceCenterService add_temp_rc;
+model = new TestXXVM(txt.resource) with (name="addLine");
+assert model.allLines().size == 5;
+
+added = model.addLine(2, "inserted");
+assert added != null;
+assert added.value == "inserted";
+assert added.index == 2;
+
+lines = model.allLines();
+assert lines.size == 6;
+assert lines.get(1).value == "is";
+assert lines.get(2).value == "inserted";
+assert lines.get(3).value == "a";
+assert lines.get(3).index == 3;
+assert lines.get(5).index == 5;
+
+// Appending: the index may be the number of lines
+last = model.addLine(6, "appended");
+assert last.index == 6;
+assert model.allLines().size == 7;
