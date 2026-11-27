@@ -1,6 +1,6 @@
 # OpenFlexo Technology Adapters — Catalogue & classification
 
-This document maps the 24 technology adapters (TAs) of the 3.0 release against a multi-dimensional
+This document maps the 23 technology adapters (TAs) of the 3.0 release against a multi-dimensional
 set of criteria (nature/capabilities **and** code state), and derives "gold" references per family
 plus an upgrade roadmap.
 
@@ -63,7 +63,7 @@ This catalogue is **living**: keep it up to date as the adapters evolve.
 | capella | DOC | `XX*` scaffold | — | R raw text | low | **POC** | unspecialized template ; target format not implemented |
 | **mcp** *(to be integrated in 3.0 later)* | SVC | CLIENT (JSON-RPC) | FLAT | ACT (call tool) | none (`@DeclareFetchRequests({})`) | **POC** | no `-ui` module ; license 2/32 ; logic in interface ; `new MCPModelFactory(null,null)` ; auto-skipped tests |
 | b (formod) | DOC | PARSER (SableCC) | STRUCT (rich, 144 entities) | — | roles/actions | **active** (formod) | 2 model slots ; 17 edition actions ; no buildplugin helper ; lives in the formod repository |
-| gina | DOC | NATIVE (GINA components) | STRUCT | — | roles/actions | **deprecated** | `FIBComponentModelSlot` deprecated, kept until its consumers are ported |
+| gina | DOC | NATIVE (GINA components) | STRUCT | — | roles/actions | **retired** (removed from 3.0) | replaced by the container-based user interfaces (a `.fib` / `.inspector` in the `.fml` directory) |
 | dsl | DOC | PARSER (SableCC) | STRUCT | R | roles/actions/fetch | **template** | parser-based TA template |
 | xx | DOC | scaffold | STRUCT | R/W | roles/actions/fetch | **template** | scaffold copied by new TAs |
 
@@ -84,7 +84,7 @@ This catalogue is **living**: keep it up to date as the adapters evolve.
 Every TA converges to the same organisation. Each pattern has an identifier, used in the conformity grid (§6),
 in the records and in commit messages. Patterns marked ★ are required for every TA; the others for the
 **Active** TAs and the **Template** ones (`xx`, `dsl`). Other statuses: **Frozen** (works, no evolution),
-**POC**, **Deprecated**, **Retired**. A TA's status is the same in its README and here; the technology-adapter registry of the
+**POC**, **Deprecated**, **Retired**; gina-ta is removed from 3.0. A TA's status is the same in its README and here; the technology-adapter registry of the
 website (`src/data/technology-adapters.json`) is aligned on it separately.
 
 - **Repository** — R1★ README (purpose, technology, family, status, FML surface, example, build, records) ·
@@ -165,7 +165,6 @@ fail for the TA's tier. C6, C10, S\*, T4 and the coverage of U2 need reading the
 | diagram | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✗ | 150 | 8 |
 | docx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 64 | 6 |
 | emf | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ~ | 78 | 8 |
-| gina | Deprecated | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 41 | 0 |
 | java | Frozen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | 18 | 0 |
 | jdbc | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | 25 | 8 |
 | json | Active | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✗ | ✓ | 25 | 9 |
