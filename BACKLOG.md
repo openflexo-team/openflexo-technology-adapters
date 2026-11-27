@@ -101,7 +101,7 @@ placement (true service vs catalogue-materializing document).
 
 ## Adapters outside the workspace
 
-### TA-F-3 — Bring openflexo-mcp to the standards when it joins the workspace  ·  `DEFERRED`
+### TA-F-3 — Bring openflexo-mcp to the standards when it joins the workspace  ·  `DONE`
 
 **GitHub:** [openflexo-team/openflexo-technology-adapters#8](https://github.com/openflexo-team/openflexo-technology-adapters/issues/8)
 
