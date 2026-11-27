@@ -32,7 +32,7 @@ This catalogue is **living**: keep it up to date as the adapters evolve.
 | **C3** | Functional completeness — real `save` vs stub/placeholder/"Not implemented" |
 | **C4** | Test quality — real & numerous / brittle (network) / auto-skipped (`assumeTrue`) / absent |
 | **C5** | Conventions — license headers, `logger` vs `System.out`, PAMELA idioms, dead code |
-| **C6** | Documentation — KNOWN_ISSUES, javadoc |
+| **C6** | Documentation — README, records (KNOWN_DEFECTS / BACKLOG), javadoc |
 
 ---
 
@@ -49,8 +49,8 @@ This catalogue is **living**: keep it up to date as the adapters evolve.
 | **jdbc** | SVC | CLIENT | FLAT→ORM | R/W+ACT | reflection | **mature** | dual SQL + Hibernate path ; 324 assertions |
 | json | DOC | WRAP (Jackson) | STRUCT | R/W | medium | inter. | cleanest (1 TODO) ; small clean reference |
 | markdown | DOC | WRAP (flexmark) | STRUCT | R/W | medium | inter. | clean ; real load/save |
-| csv | DOC | PARSER | FLAT | R/W | fetch (broken) | inter. | ~253 tests but 7 failing ; `parseAndRetrieveObject` stub ; KNOWN_ISSUES |
-| pptx | DOC | WRAP (POI/XSLF) | STRUCT | R/W | select+roles | inter. | migrated to real `.pptx` (OOXML/XSLF, POI 3.17) + PAMELA model ; textual FML + 3 `.fmlscript` + save round-trip test ; see `KNOWN_ISSUES.md` |
+| csv | DOC | PARSER | FLAT | R/W | fetch (broken) | inter. | path bindings broken (CSV-D-1) ; model-slot URI lookup stub (CSV-D-2) |
+| pptx | DOC | WRAP (POI/XSLF) | STRUCT | R/W | select+roles | inter. | real `.pptx` (OOXML/XSLF, POI 5.5.1) + PAMELA model ; 9 `.fmlscript` + save round-trip test ; see its README and records |
 | pdf | DOC | WRAP (PDFBox) | STRUCT (thin) | R (+save) | low | inter. | 2 entities ; very thin domain model |
 | opc-ua | SVC | CLIENT (Milo) | STRUCT | R (no FML SetValue) | medium | inter. | recent/clean, javadoc ; license 20/74 ; embedded test server |
 | http *(repository not part of 3.0)* | SVC | CLIENT | FLAT | R + limited write | fetch | inter. | XML-RPC stubbed ; residual FR debug ; brittle tests (GitHub) |
@@ -84,7 +84,8 @@ This catalogue is **living**: keep it up to date as the adapters evolve.
 Every TA converges to the same organisation. Each pattern has an identifier, used in the conformity grid (§6),
 in the records and in commit messages. Patterns marked ★ are required for every TA; the others for the
 **Active** TAs and the **Template** ones (`xx`, `dsl`). Other statuses: **Frozen** (works, no evolution),
-**POC**, **Deprecated**, **Retired**. A TA's status is the same in its README, here and on the website.
+**POC**, **Deprecated**, **Retired**. A TA's status is the same in its README and here; the technology-adapter registry of the
+website (`src/data/technology-adapters.json`) is aligned on it separately.
 
 - **Repository** — R1★ README (purpose, technology, family, status, FML surface, example, build, records) ·
   R2★ LICENSE · R3★ `KNOWN_DEFECTS.md` + `BACKLOG.md` (+ `FIXED_DEFECTS.md`), identifiers `<PREFIX>-D-n` /
@@ -146,7 +147,7 @@ The `SVC` family (jdbc, http, rest, kafka, opc-ua, oslc, mcp) is in tension with
 frame these TAs, rather than forcing them to look like document resources.
 
 **Deferred** — full analysis and entry points captured in
-[`TA-BACKLOG.md`](./TA-BACKLOG.md) → task `T-ARCH-1`.
+[`BACKLOG.md`](./BACKLOG.md) → `TA-F-2`.
 
 ---
 
@@ -158,30 +159,30 @@ fail for the TA's tier. C6, C10, S\*, T4 and the coverage of U2 need reading the
 
 | TA | tier | R1 | R2 | R3 | R4 | R5 | B1 | B2 | B3 | C1 | C4 | C5 | C7 | C8 | L1 | U1 | U3 | T1 | T2 | T3 | T5 | logs | gaps |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| b | Active | ~ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✓ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✓ | ✓ | 49 | 11 |
-| capella | POC | ~ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ~ | ✓ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✗ | ✓ | 13 | 2 |
-| csv | Active | ✓ | ✓ | ~ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✗ | ✓ | 5 | 9 |
-| diagram | Active | ~ | ✗ | ✓ | ✗ | ✗ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✗ | 150 | 12 |
-| docx | Active | ~ | ✓ | ✓ | ✗ | ✗ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ~ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 64 | 10 |
-| emf | Active | ~ | ✓ | ~ | ✗ | ✗ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ~ | 78 | 12 |
-| gina | Deprecated | ~ | ✓ | ~ | ✗ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 41 | 3 |
-| java | Frozen | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | 18 | 4 |
-| jdbc | Active | ✗ | ✗ | ~ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | 25 | 12 |
-| json | Active | ✗ | ✓ | ~ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✗ | ✓ | 25 | 12 |
-| kafka | POC | ~ | ✗ | ~ | ✗ | ✗ | ✗ | ~ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 2 | 4 |
-| markdown | Active | ~ | ✗ | ~ | ✗ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✗ | ~ | ~ | ✗ | ✓ | 3 | 11 |
-| odt | POC | ~ | ✓ | ~ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 11 | 3 |
-| opc-ua | Active | ~ | ✗ | ~ | ✗ | ✗ | ✓ | ~ | ✓ | ✗ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | 28 | 13 |
-| oslc | Retired | ~ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | 39 | 2 |
-| owl | Active | ~ | ✓ | ✓ | ✗ | ✗ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✓ | 40 | 9 |
-| pdf | Frozen | ~ | ✓ | ✗ | ✗ | ✗ | ~ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✗ | 22 | 3 |
-| pptx | Active | ~ | ✓ | ~ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | 0 | 6 |
-| rest | Active | ~ | ✗ | ~ | ✗ | ✗ | ✓ | ~ | ✓ | ✓ | ~ | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ~ | 3 | 13 |
-| rhapsody | Retired | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ~ | 42 | 3 |
-| dsl | Template | ✓ | ✓ | ~ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 22 | 7 |
-| xx | Template | ✓ | ✓ | ~ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 | 2 |
-| xlsx | Active | ~ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | 30 | 7 |
-| xml | Active | ~ | ✓ | ✓ | ✗ | ✗ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ~ | 51 | 8 |
+| b | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✓ | ✓ | 49 | 8 |
+| capella | POC | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ~ | ✓ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✗ | ✓ | 13 | 0 |
+| csv | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✗ | ✓ | 5 | 7 |
+| diagram | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✗ | 150 | 8 |
+| docx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 64 | 6 |
+| emf | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ~ | 78 | 8 |
+| gina | Deprecated | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 41 | 0 |
+| java | Frozen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | 18 | 0 |
+| jdbc | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | 25 | 8 |
+| json | Active | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✗ | ✓ | 25 | 9 |
+| kafka | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 2 | 0 |
+| markdown | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✗ | ~ | ~ | ✗ | ✓ | 3 | 7 |
+| odt | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 11 | 0 |
+| opc-ua | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✗ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | 28 | 8 |
+| oslc | Retired | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | 39 | 0 |
+| owl | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✓ | 40 | 7 |
+| pdf | Frozen | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✗ | 22 | 0 |
+| pptx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | 0 | 2 |
+| rest | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ~ | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ~ | 3 | 8 |
+| rhapsody | Retired | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ~ | 42 | 0 |
+| dsl | Template | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 22 | 5 |
+| xx | Template | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 | 0 |
+| xlsx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | 30 | 4 |
+| xml | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ~ | 51 | 5 |
 
 ---
 

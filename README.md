@@ -66,10 +66,11 @@ From `openflexo-dev` (local sources of the whole platform):
 
 Tests run with `ignoreFailures = true`: read the `Results:` line, not the exit status.
 
-## Backlog
+## Known defects and backlog
 
-[TA-BACKLOG.md](TA-BACKLOG.md). Issues: https://github.com/openflexo-team/openflexo-technology-adapters/issues
+[KNOWN_DEFECTS.md](KNOWN_DEFECTS.md) (`TA-D-<n>`) and [BACKLOG.md](BACKLOG.md) (`TA-F-<n>`). Issues: https://github.com/openflexo-team/openflexo-technology-adapters/issues
 
 ## License
 
-Dual-licensed, EUPL 1.1 or later and GPL 3 or later: see [LICENSE](LICENSE) and the header of each source file.
+Dual-licensed under the EUPL (1.1 or later) and the GNU GPL (3 or later), as stated in the header of each source file;
+[LICENSE](LICENSE) holds the text of the GPL.
