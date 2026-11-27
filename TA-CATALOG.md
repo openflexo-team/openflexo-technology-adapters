@@ -1,6 +1,6 @@
 # OpenFlexo Technology Adapters — Catalogue & classification
 
-This document maps the 23 technology adapters (TAs) of the 3.0 release against a multi-dimensional
+This document maps the 24 technology adapters (TAs) of the 3.0 release against a multi-dimensional
 set of criteria (nature/capabilities **and** code state), and derives "gold" references per family
 plus an upgrade roadmap.
 
@@ -61,7 +61,7 @@ This catalogue is **living**: keep it up to date as the adapters evolve.
 | kafka | SVC | CLIENT | FLAT | R/W stream | low | **POC** | 0 tests ; 2 modules ; clean but unvalidated code |
 | odt | DOC | WRAP | STRUCT | **save stubbed** | low | **POC** | 1 test, ~1000 LOC ; non-functional save |
 | capella | DOC | `XX*` scaffold | — | R raw text | low | **POC** | unspecialized template ; target format not implemented |
-| **mcp** *(to be integrated in 3.0 later)* | SVC | CLIENT (JSON-RPC) | FLAT | ACT (call tool) | none (`@DeclareFetchRequests({})`) | **POC** | no `-ui` module ; license 2/32 ; logic in interface ; `new MCPModelFactory(null,null)` ; auto-skipped tests |
+| **mcp** | SVC | CLIENT (JSON-RPC) | FLAT | ACT (call tool) | actions (connect, select, call) | **POC** | ported to 3.0 (2026-11-27) ; typed FML errors ; live-server tests run apart ; no `-ui` module ; see MCP-F-1 |
 | b (formod) | DOC | PARSER (SableCC) | STRUCT (rich, 144 entities) | — | roles/actions | **active** (formod) | 2 model slots ; 17 edition actions ; no buildplugin helper ; lives in the formod repository |
 | gina | DOC | NATIVE (GINA components) | STRUCT | — | roles/actions | **retired** (removed from 3.0) | replaced by the container-based user interfaces (a `.fib` / `.inspector` in the `.fml` directory) |
 | dsl | DOC | PARSER (SableCC) | STRUCT | R | roles/actions/fetch | **template** | parser-based TA template |
@@ -170,6 +170,7 @@ fail for the TA's tier. C6, C10, S\*, T4 and the coverage of U2 need reading the
 | json | Active | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✗ | ✓ | 25 | 9 |
 | kafka | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 2 | 0 |
 | markdown | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✗ | ~ | ~ | ✗ | ✓ | 3 | 7 |
+| mcp | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✗ | ✓ | ✗ | ~ | ✗ | ✓ | ✗ | ✗ | ~ | ~ | ✗ | ✗ | 3 | 0 |
 | odt | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 11 | 0 |
 | opc-ua | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✗ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | 28 | 8 |
 | oslc | Retired | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | 39 | 0 |
