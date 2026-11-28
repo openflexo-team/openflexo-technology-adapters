@@ -40,7 +40,7 @@ This catalogue is **living**: keep it up to date as the adapters evolve.
 
 | TA | N1 | N2 | N3 | N4 | FML | Maturity | State signals |
 |---|---|---|---|---|---|---|---|
-| **xml** | DOC | PARSER (XSOM) | TYPED | R/W | reflection | **mature** | license 83/83 ; real tests (ReqIF/OTAWA/XSD) ; JDOM/auto-catch debt |
+| **xml** | DOC | PARSER (XSOM) | TYPED | R/W | reflection | **mature** | standards met 2026-11-27 (T5: one `@Ignore` recorded, XML-D-7) ; real tests (ReqIF/OTAWA/XSD) + free save round trip ; typed/XSD save not written, with a warning, until a typed writer exists (XML-D-4) |
 | emf | DOC | WRAP (EObject) | TYPED | R/W | high | **mature** | 576 commits ; model + metamodel ; structured converters |
 | owl | DOC | WRAP (Jena) | TYPED | R/W | high | **mature** | 550 commits ; rich UI ; proven legacy base |
 | **diagram** | DOC | NATIVE | STRUCT | R/W+GEN | high | **mature** | 46k LOC ; palettes/specs ; "native PAMELA" reference |
@@ -117,25 +117,58 @@ website (`src/data/technology-adapters.json`) is aligned on it separately.
 
 ## 4. Upgrade roadmap
 
-**Priority 1 — POCs to harden / decide**
-- **mcp** — add a `-ui` module ; license headers ; move `callToolWith*` logic out of the `MCPServer`
-  interface ; fix `new MCPModelFactory(null, null)` ; un-skip tests (server fixture). Decide the
-  "service" pattern (§5).
-- **kafka** — add tests (`-test`/`-test-rc`), otherwise assume POC status.
-- **odt** — implement a real save or explicitly mark it POC.
-- **capella** — specialize the `XX*` scaffold (EMF/Sirius format) or drop from scope.
+The standards (patterns R1…T5, tiers) were set on 2026-11-26. Phases 1 to 3 are done: the standards and their audit,
+the `xx` scaffold aligned with them, and the base of every TA (README, LICENSE, status, records, issues). What remains is
+below, phase by phase; within phase 4, **one TA at a time**, in this order. Re-run the audit (§6) before starting a TA:
+it measures the patterns, this list only orders the work. An item without an identifier gets a record (`KNOWN_DEFECTS.md`
+or `BACKLOG.md` of the TA, and its issue) when its work starts.
 
-**Priority 2 — Read-only to complete**
-- **rhapsody** — implement `write()`. · **java** — implement `performSave`.
+### Phase 4 — flagrant gaps of the Active TAs
 
-**Priority 3 — Targeted gaps**
-- **csv** — FML path bindings + `parseAndRetrieveObject`. · **http** — XML-RPC. · **rest** — clean up
-  exploratory tests. · **oslc** — migrate off Apache Wink.
+**4.1 Unsafe or misleading**
+- **oslc** — credentials of a Jazz test server committed in the test resources (OSLC-D-2, S4): check the values
+  before anything about it is published.
+- **jdbc** — the SQL Server tests fail in CI (T5); `new XxxFactory(null, null)` in main code (C5); `RefreshHbnObject`
+  declared under the FML name of `SaveHbnObject` (JDBC-D-1, C4).
+- **rest** — the GitHub API tests need the network and are hidden under the UI category (REST-D-1, S3/U3).
+- **odt** — an `.odt` never loads and saving one would empty its file (ODT-D-1, C10): fix it, or freeze / retire the TA.
 
-**Priority 4 — Cross-cutting hygiene** (C7, C8, C9, B2), applied when a TA is worked on
+**4.2 Test resource center layout** (T2)
+- Move to `TestResourceCenter/{AutomatedTests,FML}`: csv, json, markdown, capella.
+- `PrivateRC` descriptor instead of the legacy `META-INF/resourceCenters`: owl, diagram.
+
+**4.3 `.fmlscript` automated tests** (T1, T3 error kinds)
+- docx, diagram, emf, owl, rest (rest has its error kinds only).
+
+**4.4 Dictionaries and inspectors** (L1, U2)
+- json — no inspector of its own, its inspector test checks the XX template (JSON-D-1); empty dictionary.
+- opc-ua — a single localized key.
+
+**4.5 POCs and read-only TAs to harden or decide**
+- **mcp** — 3 scripts reference missing VirtualModels (MCP-D-1); standards gaps: no `-ui`, licence headers, logic in
+  the `MCPServer` interface, `new MCPModelFactory(null, null)`, hard-coded dependencies (MCP-F-1); move the CSV/OWL
+  scenarios to openflexo-integration-tests, as a TA never depends on another (MCP-F-2, B4).
+- **kafka** — add tests (`-test` / `-test-rc`) or keep it POC (KAFKA-F-2).
+- **capella** — specialize the `XX*` scaffold or drop the adapter (CAPELLA-F-2, CAPELLA-D-1).
+- **rhapsody** — implement `write()` (RHAPSODY-F-1). · **java** — implement `performSave` (JAVA-F-1).
+- **csv** — FML path bindings and the URI lookup stub (CSV-D-1, CSV-D-2).
+- **oslc** — migrate off Apache Wink and the Lyo snapshots (OSLC-F-2, deferred).
+
+**4.6 Leftovers** (R5): orphan module directories `openflexo-jdbc/jdbcconnector*` and `openflexo-kafka/kafkaconnector*`;
+check each one before deleting it.
+
+### Phase 5 — progressive hygiene (C7, C8, C9, B2)
+
+Applied when a TA is worked on, never as a big-bang rewrite; the audit is the measure.
 - Licence headers still missing (main + test sources, 2026-11-26): opc-ua 27, json 24, pdf 14, rest 13, csv 10,
   b 7, diagram 4, oslc 4, and 1–2 files in docx, emf, java, jdbc, kafka, rhapsody, xlsx.
 - `System.out/err` and `printStackTrace` in main code: see the `logs` column of §6.
+- Javadoc and `package-info.java` of `model` and `fml` (C9); dependencies through buildplugin helpers only (B2).
+
+### Phase 6 — documentation (D3)
+
+A user page per Active TA on the website (repository `website`), from the TA's README and the scripts of its test
+resource center; the statuses of the website's repository map kept in line with this catalogue (R4).
 
 ---
 
@@ -182,7 +215,7 @@ fail for the TA's tier. C6, C10, S\*, T4 and the coverage of U2 need reading the
 | dsl | Template | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 22 | 5 |
 | xx | Template | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 | 0 |
 | xlsx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | 30 | 4 |
-| xml | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ~ | 51 | 5 |
+| xml | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | 0 | 1 |
 
 ---
 
