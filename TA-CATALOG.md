@@ -93,7 +93,8 @@ website (`src/data/technology-adapters.json`) is aligned on it separately.
   (Maven `src/site/`, orphan modules, `.old`, `.fml.xml`, template names in a real TA).
 - **Build** — B1 modules `-ta`, `-ta-ui`, `-ta-test`, `-ta-test-rc` (+ `-ta-parser`, `-ta-rc` with its own RC URI) ·
   B2 dependencies through buildplugin helpers only (no hard-coded coordinates, no SNAPSHOT, no open range) ·
-  B3 a `<x>Connector()` helper · B4 no dependency on another TA.
+  B3 a `<x>Connector()` helper · B4 no dependency on another TA ·
+  B5★ an entry in `openflexo-vscode/adapters.json` (extension for VS Code and feature for Eclipse), or excluded there with a reason.
 - **Code** — C1 package: existing TAs keep theirs, new TAs use `org.openflexo.technologyadapter.<x>`, tests in the
   main package · C2 sub-packages `model`, `rm`, `fml`, `fml.editionaction`, `fml.binding` (+ `metamodel`) ·
   C3 thin TA class · C4 every role/action/fetch request declared once, nothing commented out · C5 PAMELA rules, no
@@ -186,36 +187,36 @@ frame these TAs, rather than forcing them to look like document resources.
 
 ## 6. Conformity grid
 
-Measured on 2026-11-26 from the files of each repository (✓ conforms · ~ partial · ✗ missing).
+Measured on 2026-12-24 from the files of each repository (✓ conforms · ~ partial · ✗ missing).
 `logs` = calls to `System.out/err` and `printStackTrace` in main code; `gaps` = number of patterns that
 fail for the TA's tier. C6, C10, S\*, T4 and the coverage of U2 need reading the code: not in the grid.
 
-| TA | tier | R1 | R2 | R3 | R4 | R5 | B1 | B2 | B3 | C1 | C4 | C5 | C7 | C8 | L1 | U1 | U3 | T1 | T2 | T3 | T5 | logs | gaps |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| b | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✓ | ✓ | 49 | 8 |
-| capella | POC | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ~ | ✓ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✗ | ✓ | 13 | 0 |
-| csv | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✗ | ✓ | 5 | 7 |
-| diagram | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✗ | 150 | 8 |
-| docx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 64 | 6 |
-| emf | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ~ | 78 | 8 |
-| java | Frozen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | 18 | 0 |
-| jdbc | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | 25 | 8 |
-| json | Active | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✗ | ✓ | 25 | 9 |
-| kafka | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 2 | 0 |
-| markdown | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✗ | ~ | ~ | ✗ | ✓ | 3 | 7 |
-| mcp | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✗ | ✓ | ✗ | ~ | ✗ | ✓ | ✗ | ✗ | ~ | ~ | ✗ | ✗ | 3 | 0 |
-| odt | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 11 | 0 |
-| opc-ua | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✗ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | 28 | 8 |
-| oslc | Retired | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | 39 | 0 |
-| owl | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✓ | 40 | 7 |
-| pdf | Frozen | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✗ | 22 | 0 |
-| pptx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | 0 | 2 |
-| rest | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ~ | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ~ | 3 | 8 |
-| rhapsody | Retired | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ~ | 42 | 0 |
-| dsl | Template | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 22 | 5 |
-| xx | Template | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 | 0 |
-| xlsx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | 30 | 4 |
-| xml | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | 0 | 1 |
+| TA | tier | R1 | R2 | R3 | R4 | R5 | B1 | B2 | B3 | B5 | C1 | C4 | C5 | C7 | C8 | L1 | U1 | U3 | T1 | T2 | T3 | T5 | logs | gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| b | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✓ | ✓ | 49 | 8 |
+| capella | POC | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ | ✗ | ~ | ✓ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✗ | ✓ | 13 | 0 |
+| csv | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✗ | ✓ | 5 | 7 |
+| diagram | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✗ | 149 | 8 |
+| docx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 64 | 6 |
+| emf | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ~ | 78 | 8 |
+| java | Frozen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | 18 | 0 |
+| jdbc | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | 21 | 8 |
+| json | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ~ | ~ | ~ | ✗ | ✓ | 25 | 9 |
+| kafka | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 2 | 0 |
+| markdown | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✗ | ~ | ~ | ✗ | ✓ | 3 | 7 |
+| mcp | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✓ | ✗ | ✓ | ✗ | ~ | ✗ | ✓ | ✗ | ✗ | ~ | ~ | ✗ | ✗ | 3 | 0 |
+| odt | POC | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | 11 | 0 |
+| opc-ua | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✗ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ~ | ✗ | ✓ | 28 | 8 |
+| oslc | Retired | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | 39 | 0 |
+| owl | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | ✗ | ✓ | 40 | 7 |
+| pdf | Frozen | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✗ | 22 | 0 |
+| pptx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | 0 | 2 |
+| rest | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ✓ | ~ | ✓ | ~ | ✗ | ✓ | ✓ | ✓ | ~ | ~ | ✓ | ~ | 3 | 8 |
+| rhapsody | Retired | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ~ | 42 | 0 |
+| dsl | Template | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ | ✓ | 22 | 5 |
+| xx | Template | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 | 0 |
+| xlsx | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | 30 | 4 |
+| xml | Active | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | 0 | 1 |
 
 ---
 
